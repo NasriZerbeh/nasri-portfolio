@@ -914,19 +914,6 @@ export function buildPortfolioCopy(lang: PortfolioLang, now: Date = new Date()):
             actionQuip: '¡Explorar repos en GitHub!'
           },
           {
-            id: 'telegram',
-            label: 'Telegram',
-            handle: '@Aswager',
-            copyValue: '@Aswager',
-            href: 'https://t.me/Aswager',
-            actionLabel: 'Escribir',
-            icon: 'pi pi-telegram',
-            tone: 'cyan',
-            external: true,
-            catQuip: '¡Ping rápido a @Aswager!',
-            actionQuip: '¡Escribir por Telegram!'
-          },
-          {
             id: 'tecnogames',
             label: 'TecnoGames (Live)',
             handle: 'tecnocats.com/games',
@@ -1254,19 +1241,6 @@ export function buildPortfolioCopy(lang: PortfolioLang, now: Date = new Date()):
           external: true,
           catQuip: 'C# & Angular repos on GitHub!',
           actionQuip: 'Browse GitHub repos!'
-        },
-        {
-          id: 'telegram',
-          label: 'Telegram',
-          handle: '@Aswager',
-          copyValue: '@Aswager',
-          href: 'https://t.me/Aswager',
-          actionLabel: 'Message',
-          icon: 'pi pi-telegram',
-          tone: 'cyan',
-          external: true,
-          catQuip: 'Quick Telegram ping @Aswager!',
-          actionQuip: 'Message on Telegram!'
         },
         {
           id: 'tecnogames',

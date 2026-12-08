@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "BriefcaseAswager": {
+    "nasri-portfolio": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/briefcase-aswager",
+            "outputPath": "dist/nasri-portfolio",
             "baseHref": "/portafolio-nasrizerbeh/",
             "index": "src/index.html",
             "browser": "src/main.ts",
@@ -61,10 +61,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "BriefcaseAswager:build:production"
+              "buildTarget": "nasri-portfolio:build:production"
             },
             "development": {
-              "buildTarget": "BriefcaseAswager:build:development"
+              "buildTarget": "nasri-portfolio:build:development"
             }
           },
           "defaultConfiguration": "development"

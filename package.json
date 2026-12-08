@@ -1,5 +1,5 @@
 {
-  "name": "briefcase-aswager",
+  "name": "nasri-portfolio",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:BriefcaseAswager": "node dist/briefcase-aswager/server/server.mjs"
+    "serve:ssr:nasri-portfolio": "node dist/nasri-portfolio/server/server.mjs"
   },
   "private": true,
   "dependencies": {

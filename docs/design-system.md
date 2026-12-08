@@ -1,4 +1,4 @@
-# Sistema de Diseño — Portafolio `BriefcaseAswager` (Editorial Retro-Engineering)
+# Sistema de Diseño — Portafolio `nasri-portfolio` (Editorial Retro-Engineering)
 
 Documento maestro de tokens visuales, tipografía, controles canónicos, movimiento, compañero interactivo (`Nya-Bot`) y pantallas responsivas para el portafolio de **Nasri Zerbeh**.
 
@@ -54,7 +54,7 @@ Todos los colores, tipografías, espaciados, radios, sombras, marcos pixelados y
   - micro-frames de orejas, parpadeo y cola en `sit` / `idle`.
 - **Física & Alcance Balístico:** Motor 2D con gravedad, velocidad de salto hasta `MAX_LEAP_VX = 520`, cálculo cuadrático exacto de tiempo de vuelo `tFlight`, homing suave en descenso para no quedarse corto del borde, tolerancia de aterrizaje centrada para targets angostos (`width >= 40px`) con catch zone `[rect.left - 10, rect.right + 10]`, y soporte de plataformas cercanas al navbar (`rect.top < 72px` con `rect.bottom > 90px` clavado limpio).
 - **Globo RPG & Feedback Visual:** Caja `.meow` de alto contraste (`rgba(9, 8, 15, 0.96)`, borde `2px solid var(--accent-cyan)`, `14px`, `max-width: min(265px, calc(100vw - 24px))`) con puntero pixelado y flip vertical automático (`bubble-below` cuando `y < 145px`). Incluye sombra dinámica `.cat-shadow` escalada con la altura de salto y destellos GPU (`✦` al aterrizar, `♥` al acariciar).
-- **Cobertura `[appCatTarget]` & Plataformas Iluminadas:** Hero status/avatar card (con badge dinámico `Mid` / `Sr`), botones CTA (`Ver Proyectos`, `CV`, `Copiar Email`), 4 métricas (`-60%`, `${years}+`, `projects().length`, `2025`), barra/telemetría y 5 nodos del Pipeline, Experiencia (`Serdimpre`, `TMD`), Proyectos (`LEsys`, `Snap360`, `NeoCharge`, `TecnoGames` en `/` y `/projects` + filtros con conteos dinámicos), 4 pilares de Stack (con badge dinámico de tecnologías únicas), Educación e Idiomas (con metadato dinámico de edad), y las 6 tarjetas/botones de Contacto. Las superficies activas iluminan su borde superior con haz cyan/carmín/esmeralda/ámbar (`.cat-active`).
+- **Cobertura `[appCatTarget]` & Plataformas Iluminadas:** Hero status/avatar card (con badge dinámico `Mid` / `Sr`), botones CTA (`Ver Proyectos`, `CV`, `Copiar Email`), 4 métricas (`-60%`, `${years}+`, `projects().length`, `2025`), barra/telemetría y 5 nodos del Pipeline, Experiencia (`Serdimpre`, `TMD`), Proyectos (`LEsys`, `Snap360`, `NeoCharge`, `TecnoGames` en `/` y `/projects` + filtros con conteos dinámicos), 4 pilares de Stack (con badge dinámico de tecnologías únicas), Educación e Idiomas (con metadato dinámico de edad), y las 5 tarjetas/botones de Contacto. Las superficies activas iluminan su borde superior con haz cyan/carmín/esmeralda/ámbar (`.cat-active`).
 
 ## 3. Controles Canónicos y Pantallas Responsive
 

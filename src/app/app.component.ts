@@ -11,6 +11,6 @@ import { CatMascotComponent } from './brief-case/cat-mascot/cat-mascot.component
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  readonly title = 'BriefcaseAswager';
+  readonly title = 'nasri-portfolio';
   readonly cvModal = inject(CvModalService);
 }

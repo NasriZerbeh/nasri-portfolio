@@ -1,4 +1,4 @@
-# Nasri Zerbeh — Portfolio (`BriefcaseAswager`)
+# Nasri Zerbeh — Portfolio (`nasri-portfolio`)
 
 Portafolio web **Editorial Retro-Engineering** de **Nasri Elias Zerbeh**, Fullstack `.NET 8+` Developer (Backend-focused), construido con **Angular 19**, **Signals** y estética pixel-editorial (`Pixelify Sans` + `Plus Jakarta Sans` + `JetBrains Mono` + `CatMascotComponent`).
 
@@ -10,7 +10,7 @@ Portafolio web **Editorial Retro-Engineering** de **Nasri Elias Zerbeh**, Fullst
     - **Experiencia:** Timeline compacto (`Serdimpre C.A.` Oct 2024 – Jun 2026, `Two Millions Dreams (TMD)` Jun 2026 – Nov 2026).
     - **Proyectos Destacados:** Grilla 2×2 (`LEsys`, `Snap360`, `NeoCharge & Novasplay`, `NeoCharge Games`) con modal de arquitectura en sitio (`ProjectDetailModalComponent`).
     - **Stack & Ingeniería:** Bento de 4 pilares (`Core & Backend`, `Datos, Caché & Background`, `Tiempo Real, Frontend & Seguridad`, `Cloud, VPS & Flujos IA`).
-    - **Educación & Contacto en 1 Clic:** IUJO 2025, ES/EN B1, y tarjetas con copia en 1 clic + acción directa (Email, Teléfono/WhatsApp `+58 424 596 7276`, LinkedIn, GitHub, Telegram `@Aswager`, TecnoGames).
+    - **Educación & Contacto en 1 Clic:** IUJO 2025, ES/EN B1, y tarjetas con copia en 1 clic + acción directa (Email, Teléfono/WhatsApp `+58 424 596 7276`, LinkedIn, GitHub, TecnoGames).
   - `/projects` (y alias `/Dashboard`) — Catálogo filtrable de proyectos con dock dedicado para `CatMascotComponent`.
   - Modal **CV** (`CvModalComponent`) — Vista previa imprimible (`Print / Save PDF`).
 
@@ -32,9 +32,9 @@ npx ng test --watch=false --browsers=ChromeHeadless
 ```
 
 La compilación estática genera los artefactos listos para publicar en:
-`dist/briefcase-aswager/browser/`
+`dist/nasri-portfolio/browser/`
 
-Verifica que `dist/briefcase-aswager/browser/index.html` contenga:
+Verifica que `dist/nasri-portfolio/browser/index.html` contenga:
 ```html
 <base href="/portafolio-nasrizerbeh/">
 ```

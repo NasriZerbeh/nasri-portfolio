@@ -1,7 +1,7 @@
 [build]
   command = "npm run build:ssr:netlify"
-  publish = "dist/briefcase-aswager/browser"
-  functions = "dist/briefcase-aswager/server"
+  publish = "dist/nasri-portfolio/browser"
+  functions = "dist/nasri-portfolio/server"
 
 [[redirects]]
   from = "/*"

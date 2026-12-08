@@ -115,4 +115,16 @@ describe('BriefCaseComponent', () => {
     expect(text).toContain(`© ${component.i18n.currentYear()} Nasri Zerbeh`);
     expect(text).toContain('Oct 2024 – Jun 2026 · 1 año 9 meses');
   });
+
+  it('should render exactly 5 balanced contact cards (email, whatsapp, linkedin, github, tecnogames) in ES and EN', () => {
+    for (const lang of ['es', 'en'] as const) {
+      component.i18n.setLang(lang);
+      fixture.detectChanges();
+      const ids = component.i18n.copy().contacts.items.map((item) => item.id);
+      expect(ids).toEqual(['email', 'whatsapp', 'linkedin', 'github', 'tecnogames']);
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('.contact-card').length).toBe(5);
+    }
+    component.i18n.setLang('es');
+  });
 });

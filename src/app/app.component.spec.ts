@@ -17,10 +17,10 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'BriefcaseAswager' title`, () => {
+  it(`should have the 'nasri-portfolio' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('BriefcaseAswager');
+    expect(app.title).toEqual('nasri-portfolio');
   });
 
   it('should mount global CatMascotComponent and CRT scanline overlay', () => {

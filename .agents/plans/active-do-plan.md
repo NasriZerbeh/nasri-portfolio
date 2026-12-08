@@ -1,4 +1,4 @@
-# Upgrade Plan — BriefcaseAswager Visual, Typography, Global Cat Companion & Responsive Polish
+# Upgrade Plan — nasri-portfolio Visual, Typography, Global Cat Companion & Responsive Polish
 
 ## Objectives
 1. **Typography Consistency (`Pixelify Sans` + Clean Technical Body, Zero System Fonts):**
