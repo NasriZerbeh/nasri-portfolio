@@ -1,17 +1,36 @@
 @if (cvModal.isOpen()) {
-  <div class="cv-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="i18n.copy().cvModal.title" (click)="cvModal.close()">
+  <div
+    class="cv-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="i18n.copy().cvModal.title"
+    (click)="cvModal.close()"
+  >
     <div class="cv-dialog" (click)="$event.stopPropagation()">
       <header class="cv-toolbar no-print">
-        <div>
+        <div class="cv-toolbar-heading">
           <h2 class="cv-toolbar-title">{{ i18n.copy().cvModal.title }}</h2>
           <p class="cv-toolbar-sub">{{ i18n.copy().cvModal.subtitle }}</p>
         </div>
         <div class="cv-toolbar-actions">
-          <button type="button" class="ui-btn ui-btn-primary" (click)="printResume()">
+          <a
+            class="ui-btn ui-btn-primary cv-download-btn"
+            [href]="downloadPdfPath()"
+            [attr.download]="downloadPdfFilename()"
+          >
+            <i class="pi pi-download" aria-hidden="true"></i>
+            <span>{{ i18n.copy().cvModal.downloadPdfBtn }}</span>
+          </a>
+          <button type="button" class="ui-btn" (click)="printResume()">
             <i class="pi pi-print" aria-hidden="true"></i>
             <span>{{ i18n.copy().cvModal.printBtn }}</span>
           </button>
-          <button type="button" class="ui-btn" (click)="cvModal.close()" [attr.aria-label]="i18n.copy().cvModal.closeBtn">
+          <button
+            type="button"
+            class="ui-btn ui-btn-ghost"
+            (click)="cvModal.close()"
+            [attr.aria-label]="i18n.copy().cvModal.closeBtn"
+          >
             <i class="pi pi-times" aria-hidden="true"></i>
             <span>{{ i18n.copy().cvModal.closeBtn }}</span>
           </button>
@@ -21,83 +40,157 @@
       <p class="cv-note no-print">{{ i18n.copy().cvModal.downloadNote }}</p>
 
       <article class="cv-sheet">
-        <div class="cv-sheet-header">
-          <div class="cv-identity">
-            <img
-              class="cv-avatar"
-              src="images/nasri-profile.jpg"
-              alt="Nasri Elias Zerbeh"
-              width="72"
-              height="72"
-              decoding="async"
-            />
-            <div>
-              <div class="cv-name-row">
-                <h1>Nasri Elias Zerbeh</h1>
-                <span class="cv-seniority-pill">{{ i18n.seniority() }}</span>
-              </div>
-              <p class="cv-role">{{ i18n.copy().home.role }}</p>
+        <header class="cv-sheet-header">
+          <img
+            class="cv-avatar"
+            src="images/nasri-profile.jpg"
+            alt="Nasri Elias Zerbeh Mardo"
+            width="80"
+            height="80"
+            decoding="async"
+          />
+          <div class="cv-header-info">
+            <div class="cv-name-row">
+              <h1>NASRI ELIAS ZERBEH MARDO</h1>
+              <span class="cv-seniority-pill">{{ i18n.copy().cvModal.levelBadge }}</span>
+            </div>
+            <p class="cv-role">{{ i18n.copy().cvModal.roleSubtitle }}</p>
+
+            <div class="cv-contact-row">
+              <span>{{ i18n.copy().cvModal.locationWithAge }}</span>
+              <span class="cv-sep" aria-hidden="true">·</span>
+              <a href="https://wa.me/584245967276" target="_blank" rel="noopener noreferrer">+58 424 596 7276</a>
+              <span class="cv-sep" aria-hidden="true">·</span>
+              <a href="mailto:zerbehnasrielias@gmail.com">zerbehnasrielias&#64;gmail.com</a>
+            </div>
+
+            <div class="cv-links-row">
+              <span>
+                <strong>{{ i18n.copy().cvModal.portfolioLabel }}</strong>
+                <a href="https://www.tecnocats.com/portafolio-nasrizerbeh/" target="_blank" rel="noopener noreferrer">
+                  tecnocats.com/portafolio-nasrizerbeh
+                </a>
+              </span>
+              <span class="cv-sep" aria-hidden="true">·</span>
+              <span>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/nasri-elias-zerbeh/" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/nasri-elias-zerbeh
+                </a>
+              </span>
+              <span class="cv-sep" aria-hidden="true">·</span>
+              <span>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/NasriZerbeh" target="_blank" rel="noopener noreferrer">
+                  github.com/NasriZerbeh
+                </a>
+              </span>
+              <span class="cv-sep" aria-hidden="true">·</span>
+              <span>
+                <strong>{{ i18n.copy().cvModal.liveDemoLabel }}</strong>
+                <a href="https://www.tecnocats.com/games/" target="_blank" rel="noopener noreferrer">
+                  tecnocats.com/games
+                </a>
+              </span>
             </div>
           </div>
-          <div class="cv-meta">
-            <span>{{ i18n.copy().education.profileMeta }}</span>
-            <span>zerbehnasrielias&#64;gmail.com</span>
-            <span>+58 424 596 7276</span>
-            <span>github.com/NasriZerbeh</span>
-            <span>linkedin.com/in/nasri-elias-zerbeh</span>
-          </div>
-        </div>
+        </header>
 
         <section class="cv-block">
           <h3>{{ i18n.copy().cvModal.summaryTitle }}</h3>
-          <p *ngFor="let paragraph of i18n.copy().about.paragraphs">{{ paragraph }}</p>
+          <p class="cv-summary-text">{{ i18n.copy().cvModal.summaryText }}</p>
+          <div class="cv-kpi-strip">
+            <div class="cv-kpi-box" *ngFor="let kpi of i18n.copy().cvModal.kpis">
+              <div class="cv-kpi-val">{{ kpi.value }}</div>
+              <div class="cv-kpi-label">{{ kpi.label }}</div>
+            </div>
+          </div>
         </section>
 
         <section class="cv-block">
           <h3>{{ i18n.copy().cvModal.experienceTitle }}</h3>
-          <div class="cv-entry" *ngFor="let exp of i18n.copy().experience.items">
-            <div class="cv-entry-head">
-              <strong>{{ exp.role }} — {{ exp.company }}</strong>
-              <span>{{ exp.period }} ({{ exp.contractType }})</span>
-            </div>
-            <p>{{ exp.summary }}</p>
-            <ul>
-              <li *ngFor="let point of exp.highlights">{{ point }}</li>
-            </ul>
+          <div class="cv-exp-list">
+            <article class="cv-exp-card" *ngFor="let exp of i18n.copy().experience.items">
+              <div class="cv-entry-head">
+                <div class="cv-exp-role">
+                  <strong>{{ exp.role }}</strong>
+                  <span class="cv-exp-company"> | {{ exp.company }}</span>
+                </div>
+                <span class="cv-exp-period">{{ exp.period }}</span>
+              </div>
+              <div class="cv-exp-badges">
+                <span class="cv-contract-badge">{{ exp.contractType }}</span>
+                <span class="cv-impact-badge">{{ exp.impactBadge }}</span>
+              </div>
+              <p class="cv-exp-summary">{{ exp.summary }}</p>
+              <ul class="cv-bullets">
+                <li *ngFor="let point of exp.highlights">{{ point }}</li>
+              </ul>
+              <p class="cv-tech-line">
+                <strong>{{ i18n.copy().cvModal.stackLabel }}</strong> {{ exp.stack.join(', ') }}
+              </p>
+            </article>
           </div>
         </section>
 
         <section class="cv-block">
           <h3>{{ i18n.copy().cvModal.projectsTitle }}</h3>
-          <div class="cv-entry" *ngFor="let project of i18n.copy().projects.items">
-            <div class="cv-entry-head">
-              <strong>{{ project.title }}</strong>
-              <span>{{ project.subtitle }}</span>
-            </div>
-            <p>{{ project.description }}</p>
+          <div class="cv-projects-list">
+            <article class="cv-project-card" *ngFor="let project of i18n.copy().projects.items">
+              <div class="cv-entry-head">
+                <strong>{{ project.title }}</strong>
+                <a class="cv-project-link" [href]="project.cvLinkUrl" target="_blank" rel="noopener noreferrer">
+                  {{ project.cvLinkLabel }}
+                </a>
+              </div>
+              <p class="cv-project-meta">{{ project.cvMeta }}</p>
+              <p class="cv-project-desc">{{ project.description }}</p>
+              <ul class="cv-bullets">
+                <li *ngFor="let point of project.architectureHighlights">{{ point }}</li>
+              </ul>
+              <p class="cv-tech-line">
+                <strong>{{ i18n.copy().cvModal.stackLabel }}</strong> {{ project.stack.join(', ') }}
+              </p>
+            </article>
           </div>
         </section>
-
-        <div class="cv-two-col">
-          <section class="cv-block">
-            <h3>{{ i18n.copy().cvModal.educationTitle }}</h3>
-            <p>{{ i18n.copy().education.cvEducationSummary }}</p>
-          </section>
-
-          <section class="cv-block">
-            <h3>{{ i18n.copy().cvModal.languagesTitle }}</h3>
-            <p>{{ i18n.lang() === 'es' ? 'Español (Nativo) · Inglés (B1)' : 'Spanish (Native) · English (B1)' }}</p>
-          </section>
-        </div>
 
         <section class="cv-block">
           <h3>{{ i18n.copy().cvModal.skillsTitle }}</h3>
-          <div class="cv-skill-rows">
-            <p *ngFor="let cat of i18n.copy().stack.items">
-              <strong>{{ cat.title }}:</strong> {{ cat.tags.join(' · ') }}
-            </p>
+          <div class="cv-skills-grid">
+            <div class="cv-skill-group" *ngFor="let group of i18n.copy().cvModal.skillGroups">
+              <h4 class="cv-skill-group-title">{{ group.title }}</h4>
+              <p class="cv-skill-group-list">{{ group.skills }}</p>
+            </div>
           </div>
         </section>
+
+        <section class="cv-block">
+          <h3>{{ i18n.copy().cvModal.educationTitle }} &amp; {{ i18n.copy().cvModal.languagesTitle }}</h3>
+          <div class="cv-two-col">
+            <div class="cv-info-card">
+              <h4 class="cv-info-card-title">{{ i18n.copy().cvModal.educationDegree }}</h4>
+              <p class="cv-info-card-sub">
+                <strong>{{ i18n.copy().cvModal.educationInstitution }}</strong>
+              </p>
+              <p class="cv-info-card-sub">{{ i18n.copy().cvModal.educationDetail }}</p>
+            </div>
+
+            <div class="cv-info-card">
+              <h4 class="cv-info-card-title">{{ i18n.copy().cvModal.languagesTitle }}</h4>
+              <p class="cv-info-card-sub" *ngFor="let langItem of i18n.copy().cvModal.languagesList">
+                <strong>{{ langItem.label }}:</strong> {{ langItem.detail }}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="cv-doc-footer">
+          <span>{{ i18n.copy().cvModal.footerRole }}</span>
+          <a href="https://www.tecnocats.com/portafolio-nasrizerbeh/" target="_blank" rel="noopener noreferrer">
+            {{ i18n.copy().cvModal.footerPortfolioLabel }}
+          </a>
+        </footer>
       </article>
     </div>
   </div>

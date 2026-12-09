@@ -54,6 +54,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
+  cvMeta: string;
   role: string;
   category: 'saas' | 'hardware' | 'realtime';
   categoryLabel: string;
@@ -64,8 +65,25 @@ export interface ProjectItem {
   stack: string[];
   primaryLinkUrl: string;
   primaryLinkLabel: string;
+  cvLinkUrl: string;
+  cvLinkLabel: string;
   isLiveUrl: boolean;
   catQuip: string;
+}
+
+export interface CvKpiItem {
+  value: string;
+  label: string;
+}
+
+export interface CvSkillGroup {
+  title: string;
+  skills: string;
+}
+
+export interface CvLanguageItem {
+  label: string;
+  detail: string;
 }
 
 export interface HeroMetric {
@@ -213,15 +231,31 @@ export interface PortfolioCopy {
   cvModal: {
     title: string;
     subtitle: string;
+    downloadPdfBtn: string;
     printBtn: string;
     closeBtn: string;
     downloadNote: string;
+    levelBadge: string;
+    roleSubtitle: string;
+    locationWithAge: string;
+    portfolioLabel: string;
+    liveDemoLabel: string;
     summaryTitle: string;
+    summaryText: string;
+    kpis: CvKpiItem[];
     experienceTitle: string;
+    stackLabel: string;
     projectsTitle: string;
     educationTitle: string;
+    educationDegree: string;
+    educationInstitution: string;
+    educationDetail: string;
     skillsTitle: string;
+    skillGroups: CvSkillGroup[];
     languagesTitle: string;
+    languagesList: CvLanguageItem[];
+    footerRole: string;
+    footerPortfolioLabel: string;
   };
 }
 
@@ -233,35 +267,61 @@ function buildExperienceItems(lang: PortfolioLang, now: Date): ExperienceItem[] 
     return [
       {
         id: 'serdimpre',
-        role: 'Fullstack Developer',
+        role: 'Fullstack .NET Developer',
         company: 'Serdimpre C.A.',
         period: serdimprePeriod,
         contractType: 'Tiempo Completo',
         impactBadge: '-60% Tiempo de Respuesta API',
         summary:
-          'Desarrollo integral del sistema SaaS de facturación web fiscal LEsys sobre arquitectura Multi-Tenant con soporte i18n, UI en MudBlazor y alta concurrencia.',
+          'Ingeniería y evolución integral de LEsys, plataforma SaaS de facturación web fiscal de alta disponibilidad con arquitectura Multi-Tenant y soporte multi-idioma (i18n).',
         highlights: [
-          'Reducción del 60% en tiempos de respuesta de API mediante caché distribuida con Redis y ejecución concurrente (Task.WhenAll).',
-          'Optimización de consultas PostgreSQL y LINQ para flujos críticos de facturación fiscal.',
-          'Eventos en tiempo real con SignalR/WebSockets y tareas en segundo plano con IHostedService y Hangfire.'
+          'Diseñé e implementé la arquitectura Multi-Tenant e internacionalización (i18n) en ASP.NET Core (.NET 8+), garantizando aislamiento estricto de datos por inquilino.',
+          'Reduje en un 60% el tiempo de respuesta de los endpoints críticos combinando caché distribuida en Redis con ejecución paralela segura mediante Task.WhenAll.',
+          'Optimicé consultas complejas en PostgreSQL y Entity Framework Core / LINQ, eliminando cuellos de botella en procesos transaccionales de facturación fiscal.',
+          'Implementé notificaciones y sincronización bidireccional en tiempo real con SignalR / WebSockets junto a colas y tareas programadas resilientes usando Hangfire e IHostedService.',
+          'Desarrollé módulos administrativos y flujos operativos responsivos en frontend con MudBlazor / Blazor integrados mediante RESTful APIs seguras.'
         ],
-        stack: ['.NET 8+', 'C#', 'Multi-Tenant', 'i18n', 'PostgreSQL', 'Redis', 'SignalR', 'Hangfire', 'MudBlazor'],
+        stack: [
+          '.NET 8+',
+          'C#',
+          'ASP.NET Core',
+          'Multi-Tenant',
+          'i18n',
+          'PostgreSQL',
+          'EF Core',
+          'LINQ',
+          'Redis',
+          'Task.WhenAll',
+          'SignalR',
+          'WebSockets',
+          'Hangfire',
+          'IHostedService',
+          'MudBlazor'
+        ],
         catQuip: 'Serdimpre: -60% ms con Redis!'
       },
       {
         id: 'tmd',
-        role: 'Fullstack Developer',
+        role: 'Fullstack .NET Developer (MVP por honorarios)',
         company: 'Two Millions Dreams (TMD)',
         period: tmdPeriod,
-        contractType: 'Contrato MVP',
-        impactBadge: 'Hardware Bidireccional',
+        contractType: 'Contrato MVP por Honorarios',
+        impactBadge: 'Integración Hardware Tiempo Real',
         summary:
-          'Desarrollo de la aplicación de escritorio Snap360 en .NET/C# para la coordinación e integración bidireccional en tiempo real con periféricos de hardware.',
+          'Desarrollo de aplicación de escritorio Windows en .NET / C# (Snap360) para coordinación y control de dispositivos físicos y periféricos en entorno productivo.',
         highlights: [
-          'Comunicación bidireccional en tiempo real entre la aplicación de escritorio .NET/C# y dispositivos físicos.',
-          'Diseño de flujos asíncronos de baja latencia para respuesta determinista en operación MVP.'
+          'Construí el software de escritorio Windows en .NET / C# para orquestar sensores y periféricos de hardware con respuesta determinista.',
+          'Implementé integración bidireccional en tiempo real entre el cliente desktop y los periféricos físicos, asegurando estabilidad continua durante la operación.',
+          'Diseñé flujos de procesamiento asíncrono de baja latencia para evitar bloqueos de interfaz y cumplir los hitos de entrega del MVP productivo.'
         ],
-        stack: ['.NET', 'C#', 'Desktop App', 'Periféricos', 'Async / Baja Latencia'],
+        stack: [
+          '.NET',
+          'C#',
+          'Windows Desktop',
+          'Hardware & Peripherals I/O',
+          'Bidirectional Real-Time',
+          'Low-Latency Async'
+        ],
         catQuip: 'TMD: Hardware en tiempo real!'
       }
     ];
@@ -270,35 +330,61 @@ function buildExperienceItems(lang: PortfolioLang, now: Date): ExperienceItem[] 
   return [
     {
       id: 'serdimpre',
-      role: 'Fullstack Developer',
+      role: 'Fullstack .NET Developer',
       company: 'Serdimpre C.A.',
       period: serdimprePeriod,
       contractType: 'Full-Time',
       impactBadge: '-60% API Response Time',
       summary:
-        'Built the LEsys fiscal web invoicing SaaS platform on a Multi-Tenant architecture with i18n support, MudBlazor UI, and high concurrency.',
+        'End-to-end engineering of LEsys, a high-availability fiscal web invoicing SaaS platform built on a Multi-Tenant architecture with full internationalization (i18n).',
       highlights: [
-        'Reduced API response times by 60% via Redis distributed caching and concurrent execution (Task.WhenAll).',
-        'Optimized PostgreSQL and LINQ queries for critical invoicing workflows.',
-        'Implemented real-time SignalR/WebSockets events and background jobs with IHostedService and Hangfire.'
+        'Architected and maintained the Multi-Tenant core and localization (i18n) layer in ASP.NET Core (.NET 8+), enforcing strict tenant data isolation.',
+        'Reduced critical API response times by 60% by combining Redis distributed caching with safe parallel execution using Task.WhenAll.',
+        'Tuned high-volume PostgreSQL and Entity Framework Core / LINQ queries, eliminating bottlenecks in core fiscal invoicing transactions.',
+        'Engineered real-time bidirectional updates via SignalR / WebSockets alongside resilient background job pipelines with Hangfire and IHostedService.',
+        'Built responsive administrative views and operational workflows in MudBlazor / Blazor backed by secure RESTful APIs.'
       ],
-      stack: ['.NET 8+', 'C#', 'Multi-Tenant', 'i18n', 'PostgreSQL', 'Redis', 'SignalR', 'Hangfire', 'MudBlazor'],
+      stack: [
+        '.NET 8+',
+        'C#',
+        'ASP.NET Core',
+        'Multi-Tenant',
+        'i18n',
+        'PostgreSQL',
+        'EF Core',
+        'LINQ',
+        'Redis',
+        'Task.WhenAll',
+        'SignalR',
+        'WebSockets',
+        'Hangfire',
+        'IHostedService',
+        'MudBlazor'
+      ],
       catQuip: 'Serdimpre: -60% ms via Redis!'
     },
     {
       id: 'tmd',
-      role: 'Fullstack Developer',
+      role: 'Fullstack .NET Developer (Contract MVP)',
       company: 'Two Millions Dreams (TMD)',
       period: tmdPeriod,
       contractType: 'Contract MVP',
-      impactBadge: 'Bidirectional Hardware',
+      impactBadge: 'Real-Time Hardware I/O',
       summary:
-        'Engineered Snap360 .NET/C# desktop software for bidirectional real-time communication and hardware peripheral control.',
+        'Developed the Snap360 Windows desktop application in .NET / C# for real-time coordination and control of physical hardware and peripherals.',
       highlights: [
-        'Implemented bidirectional real-time communication between the .NET/C# desktop app and physical hardware peripherals.',
-        'Engineered low-latency asynchronous workflows for deterministic MVP operation.'
+        'Engineered Windows desktop software in .NET / C# to orchestrate hardware peripherals with deterministic operational behavior.',
+        'Implemented bidirectional real-time integration between the .NET desktop client and physical devices for continuous production reliability.',
+        'Designed low-latency asynchronous processing pipelines to keep the UI responsive and deliver the production MVP on schedule.'
       ],
-      stack: ['.NET', 'C#', 'Desktop App', 'Peripherals', 'Low-Latency Async'],
+      stack: [
+        '.NET',
+        'C#',
+        'Windows Desktop',
+        'Hardware & Peripherals I/O',
+        'Bidirectional Real-Time',
+        'Low-Latency Async'
+      ],
       catQuip: 'TMD: Real-time hardware I/O!'
     }
   ];
@@ -314,22 +400,24 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
         id: 'lesys',
         title: 'LEsys — Sistema SaaS de Facturación Web',
         subtitle: `Serdimpre C.A. · ${serdimprePeriod}`,
+        cvMeta: `SaaS Empresarial Multi-Tenant · Producción (${serdimprePeriod})`,
         role: 'Fullstack Developer · Arquitectura Backend, Multi-Tenant & MudBlazor',
         category: 'saas',
         categoryLabel: 'SaaS Multi-Tenant',
         accentTone: 'emerald',
         context: 'Plataforma empresarial de facturación web fiscal con internacionalización (i18n) y alta disponibilidad.',
         description:
-          'Sistema SaaS multi-tenant diseñado para operación fiscal web, optimizado para cargas concurrentes, sincronización en tiempo real y procesamiento en segundo plano.',
+          'Plataforma SaaS de facturación fiscal web diseñada para alta concurrencia, aislamiento multi-tenant e internacionalización (i18n).',
         architectureHighlights: [
           'Arquitectura Multi-Tenant con aislamiento por cliente e internacionalización (i18n).',
-          'Reducción de -60% en tiempos de respuesta de API con caché distribuida en Redis y Task.WhenAll.',
-          'Optimización de consultas críticas sobre PostgreSQL / LINQ.',
-          'Notificaciones en tiempo real con SignalR y tareas asíncronas con Hangfire / IHostedService sobre MudBlazor.'
+          'Optimización de latencia (-60%) con Redis Cache y Task.WhenAll; tuning de consultas PostgreSQL / LINQ.',
+          'Sincronización en tiempo real via SignalR y procesamiento asíncrono en segundo plano con Hangfire / IHostedService sobre UI en MudBlazor.'
         ],
         stack: ['.NET 8+', 'C#', 'ASP.NET Core', 'PostgreSQL', 'Redis', 'SignalR', 'Hangfire', 'MudBlazor'],
         primaryLinkUrl: 'https://github.com/NasriZerbeh',
         primaryLinkLabel: 'Perfil en GitHub',
+        cvLinkUrl: 'https://github.com/NasriZerbeh',
+        cvLinkLabel: 'github.com/NasriZerbeh',
         isLiveUrl: false,
         catQuip: 'LEsys: SaaS fiscal + Redis!'
       },
@@ -337,21 +425,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
         id: 'snap360',
         title: 'Snap360 — Software de Control de Hardware',
         subtitle: `Two Millions Dreams (TMD) · ${tmdPeriod}`,
+        cvMeta: `Aplicación Desktop Windows · Contrato MVP (${tmdPeriod})`,
         role: 'Fullstack Developer (Contrato MVP) · .NET/C# Desktop & I/O',
         category: 'hardware',
         categoryLabel: 'Desktop / Hardware',
         accentTone: 'crimson',
         context: 'Contrato MVP para software de escritorio en .NET/C# conectado a periféricos físicos.',
         description:
-          'Aplicación de escritorio en .NET/C# encargada de coordinar periféricos de hardware mediante comunicación bidireccional en tiempo real y flujos asíncronos de baja latencia.',
+          'Software de escritorio en .NET / C# para control e integración bidireccional en tiempo real con periféricos de hardware físico.',
         architectureHighlights: [
-          'Comunicación bidireccional en tiempo real con periféricos de hardware.',
-          'Flujos asíncronos de baja latencia en .NET/C# para respuesta determinista.',
-          'Entrega orientada a MVP productivo bajo contrato con Two Millions Dreams (TMD).'
+          'Comunicación bidireccional de baja latencia con periféricos y manejo asíncrono no bloqueante.',
+          'Entrega completa de MVP productivo bajo contrato por honorarios con Two Millions Dreams (TMD).'
         ],
-        stack: ['.NET', 'C#', 'Desktop App', 'Bidirectional I/O', 'Async Workflows'],
+        stack: ['.NET', 'C#', 'Windows Desktop', 'Bidirectional I/O', 'Async Processing'],
         primaryLinkUrl: 'https://github.com/NasriZerbeh',
         primaryLinkLabel: 'Perfil en GitHub',
+        cvLinkUrl: 'https://github.com/NasriZerbeh',
+        cvLinkLabel: 'github.com/NasriZerbeh',
         isLiveUrl: false,
         catQuip: 'Snap360: I/O baja latencia!'
       },
@@ -359,21 +449,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
         id: 'neocharge-novasplay',
         title: 'NeoCharge & Novasplay — SaaS de Recargas',
         subtitle: 'Proyecto Propio · En producción · Actualidad',
+        cvMeta: 'Producto Propio Multi-Tenant · neocharge.app · novasplay.neocharge.app',
         role: 'Arquitecto & Fullstack Developer · .NET 8+ & Angular',
         category: 'saas',
         categoryLabel: 'SaaS Propio',
         accentTone: 'amber',
         context: 'Plataforma propia para gestión y automatización de recargas digitales multi-tenant.',
         description:
-          'Sistema SaaS multi-tenant orientado a la gestión segura de recargas digitales, trazabilidad operativa, APIs robustas y panel web moderno.',
+          'Plataforma SaaS multi-tenant para gestión transaccional, automatización y trazabilidad de recargas digitales, con APIs RESTful y webhooks.',
         architectureHighlights: [
-          'Separación limpia de Domain, Application e Infrastructure en .NET 8+.',
-          'Flujos seguros de validación operativa y panel administrativo en Angular / TypeScript.',
-          'Preparado para despliegue en contenedores Docker sobre VPS con Cloudflare.'
+          'Arquitectura limpia por capas (Domain, Application, Infrastructure, API) en .NET 8+ con autenticación OAuth2 / JWT y seguridad en fronteras.',
+          'Panel web administrativo en Angular / TypeScript, persistencia en PostgreSQL y despliegue en Docker sobre VPS (Hetzner/Contabo) tras Cloudflare.'
         ],
-        stack: ['.NET 8+', 'C#', 'ASP.NET Core', 'Multi-Tenant', 'PostgreSQL', 'Angular', 'Docker'],
+        stack: ['.NET 8+', 'ASP.NET Core', 'Angular', 'TypeScript', 'PostgreSQL', 'Webhooks', 'OAuth2', 'JWT', 'Docker', 'Cloudflare'],
         primaryLinkUrl: 'https://github.com/NasriZerbeh',
         primaryLinkLabel: 'Perfil en GitHub',
+        cvLinkUrl: 'https://neocharge.app',
+        cvLinkLabel: 'neocharge.app',
         isLiveUrl: false,
         catQuip: 'NeoCharge: Clean Architecture!'
       },
@@ -381,21 +473,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
         id: 'neocharge-games',
         title: 'NeoCharge Games — Juegos de Mesa Online',
         subtitle: 'Plataforma Web · En producción · Actualidad',
+        cvMeta: 'Aplicación Web en Tiempo Real · Producción',
         role: 'Fullstack Developer · Tiempo Real & Despliegue Web',
         category: 'realtime',
         categoryLabel: 'En Producción',
         accentTone: 'cyan',
         context: 'Plataforma de juegos de mesa online publicada en la web.',
         description:
-          'Aplicación web de juegos de mesa en línea con salas interactivas, estado sincronizado en tiempo real y experiencia responsive para escritorio y móvil.',
+          'Plataforma multijugador web con salas en vivo, sincronización instantánea de partidas y experiencia responsive para escritorio y móvil.',
         architectureHighlights: [
-          'Sincronización de partidas en tiempo real con WebSockets / SignalR.',
-          'Interfaz web responsive servida bajo Cloudflare en tecnocats.com/games/.',
-          'Arquitectura modular lista para múltiples modos de juego.'
+          'Estado de partidas sincronizado en tiempo real mediante SignalR / WebSockets con reconexión resiliente.',
+          'Frontend en Angular / TypeScript desplegado en producción bajo Cloudflare en www.tecnocats.com/games/.'
         ],
-        stack: ['ASP.NET Core', 'SignalR / WebSockets', 'Angular', 'TypeScript', 'Cloudflare'],
+        stack: ['ASP.NET Core', 'SignalR', 'WebSockets', 'Angular', 'TypeScript', 'Cloudflare'],
         primaryLinkUrl: 'https://www.tecnocats.com/games/',
         primaryLinkLabel: 'Abrir TecnoGames',
+        cvLinkUrl: 'https://www.tecnocats.com/games/',
+        cvLinkLabel: 'www.tecnocats.com/games/',
         isLiveUrl: true,
         catQuip: '¡Vamos a TecnoGames!'
       }
@@ -407,22 +501,24 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
       id: 'lesys',
       title: 'LEsys — Web Invoicing SaaS System',
       subtitle: `Serdimpre C.A. · ${serdimprePeriod}`,
+      cvMeta: `Enterprise Multi-Tenant SaaS · Production (${serdimprePeriod})`,
       role: 'Fullstack Developer · Backend Architecture, Multi-Tenant & MudBlazor',
       category: 'saas',
       categoryLabel: 'Multi-Tenant SaaS',
       accentTone: 'emerald',
       context: 'Enterprise fiscal web invoicing platform with i18n and high concurrency.',
       description:
-        'Multi-tenant SaaS invoicing system engineered for concurrent workloads, real-time updates, and background job execution.',
+        'Fiscal web invoicing SaaS platform engineered for concurrent workloads, tenant isolation, and multi-language (i18n) operations.',
       architectureHighlights: [
         'Multi-Tenant architecture with tenant data isolation and full i18n support.',
-        'Achieved -60% API response time using Redis distributed cache and Task.WhenAll.',
-        'Optimized PostgreSQL and LINQ queries across high-volume billing operations.',
-        'Real-time updates via SignalR and background scheduling with Hangfire / IHostedService on MudBlazor.'
+        'Delivered -60% API latency via Redis caching and Task.WhenAll alongside tuned PostgreSQL / LINQ queries.',
+        'Real-time SignalR notifications and background scheduling with Hangfire / IHostedService paired with a MudBlazor UI.'
       ],
       stack: ['.NET 8+', 'C#', 'ASP.NET Core', 'PostgreSQL', 'Redis', 'SignalR', 'Hangfire', 'MudBlazor'],
       primaryLinkUrl: 'https://github.com/NasriZerbeh',
       primaryLinkLabel: 'GitHub Profile',
+      cvLinkUrl: 'https://github.com/NasriZerbeh',
+      cvLinkLabel: 'github.com/NasriZerbeh',
       isLiveUrl: false,
       catQuip: 'LEsys: Fiscal SaaS + Redis!'
     },
@@ -430,21 +526,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
       id: 'snap360',
       title: 'Snap360 — Hardware Control Software',
       subtitle: `Two Millions Dreams (TMD) · ${tmdPeriod}`,
+      cvMeta: `Windows Desktop Application · Contract MVP (${tmdPeriod})`,
       role: 'Fullstack Developer (Contract MVP) · .NET/C# Desktop & I/O',
       category: 'hardware',
       categoryLabel: 'Desktop / Hardware',
       accentTone: 'crimson',
       context: 'MVP contract for .NET/C# desktop software connected to physical peripherals.',
       description:
-        '.NET/C# desktop application managing hardware peripherals with bidirectional real-time communication and low-latency asynchronous workflows.',
+        '.NET / C# Windows desktop software orchestrating physical peripherals through bidirectional real-time communication.',
       architectureHighlights: [
-        'Bidirectional real-time communication with physical hardware peripherals.',
-        'Low-latency asynchronous workflows in .NET/C# for responsive execution.',
+        'Low-latency bidirectional peripheral integration with non-blocking asynchronous execution flows.',
         'Delivered as a production-ready contract MVP for Two Millions Dreams (TMD).'
       ],
-      stack: ['.NET', 'C#', 'Desktop App', 'Bidirectional I/O', 'Async Workflows'],
+      stack: ['.NET', 'C#', 'Windows Desktop', 'Bidirectional I/O', 'Async Processing'],
       primaryLinkUrl: 'https://github.com/NasriZerbeh',
       primaryLinkLabel: 'GitHub Profile',
+      cvLinkUrl: 'https://github.com/NasriZerbeh',
+      cvLinkLabel: 'github.com/NasriZerbeh',
       isLiveUrl: false,
       catQuip: 'Snap360: Low-latency I/O!'
     },
@@ -452,21 +550,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
       id: 'neocharge-novasplay',
       title: 'NeoCharge & Novasplay — Top-Up SaaS',
       subtitle: 'Own Product · Live · Present',
+      cvMeta: 'Proprietary Multi-Tenant SaaS · neocharge.app · novasplay.neocharge.app',
       role: 'Architect & Fullstack Developer · .NET 8+ & Angular',
       category: 'saas',
       categoryLabel: 'Own SaaS',
       accentTone: 'amber',
       context: 'Proprietary multi-tenant SaaS platform for digital recharge operations.',
       description:
-        'Multi-tenant SaaS platform for digital top-up management, automated fulfillment workflows, secure APIs, and modern web administration.',
+        'Multi-tenant SaaS platform for transactional digital top-up management, automated fulfillment, RESTful APIs, and webhook integrations.',
       architectureHighlights: [
-        'Clean separation across Domain, Application, and Infrastructure in .NET 8+.',
-        'Operational validation flows paired with an Angular / TypeScript web console.',
-        'Container-ready with Docker for VPS deployment behind Cloudflare.'
+        'Clean Architecture across Domain, Application, Infrastructure, and API layers in .NET 8+ with OAuth2 / JWT boundary security.',
+        'Angular / TypeScript admin console, PostgreSQL persistence, and Dockerized VPS deployment (Hetzner/Contabo) behind Cloudflare.'
       ],
-      stack: ['.NET 8+', 'C#', 'ASP.NET Core', 'Multi-Tenant', 'PostgreSQL', 'Angular', 'Docker'],
+      stack: ['.NET 8+', 'ASP.NET Core', 'Angular', 'TypeScript', 'PostgreSQL', 'Webhooks', 'OAuth2', 'JWT', 'Docker', 'Cloudflare'],
       primaryLinkUrl: 'https://github.com/NasriZerbeh',
       primaryLinkLabel: 'GitHub Profile',
+      cvLinkUrl: 'https://neocharge.app',
+      cvLinkLabel: 'neocharge.app',
       isLiveUrl: false,
       catQuip: 'NeoCharge: Clean Architecture!'
     },
@@ -474,21 +574,23 @@ function buildProjectItems(lang: PortfolioLang, now: Date): ProjectItem[] {
       id: 'neocharge-games',
       title: 'NeoCharge Games — Online Board Games',
       subtitle: 'Web Platform · Live · Present',
+      cvMeta: 'Real-Time Web Platform · Live in Production',
       role: 'Fullstack Developer · Real-Time & Web Delivery',
       category: 'realtime',
       categoryLabel: 'Live in Production',
       accentTone: 'cyan',
       context: 'Online multiplayer board games platform live on the web.',
       description:
-        'Interactive online board games platform with real-time room state synchronization and responsive gameplay across desktop and mobile.',
+        'Multiplayer online tabletop games platform featuring live rooms, instant state synchronization, and responsive desktop/mobile gameplay.',
       architectureHighlights: [
-        'Real-time game state synchronization over WebSockets / SignalR.',
-        'Responsive web experience served behind Cloudflare at tecnocats.com/games/.',
-        'Modular architecture supporting multiple tabletop game modes.'
+        'Real-time room and match state synchronization over SignalR / WebSockets with resilient reconnection.',
+        'Angular / TypeScript frontend deployed in production behind Cloudflare at www.tecnocats.com/games/.'
       ],
-      stack: ['ASP.NET Core', 'SignalR / WebSockets', 'Angular', 'TypeScript', 'Cloudflare'],
+      stack: ['ASP.NET Core', 'SignalR', 'WebSockets', 'Angular', 'TypeScript', 'Cloudflare'],
       primaryLinkUrl: 'https://www.tecnocats.com/games/',
       primaryLinkLabel: 'Open TecnoGames',
+      cvLinkUrl: 'https://www.tecnocats.com/games/',
+      cvLinkLabel: 'www.tecnocats.com/games/',
       isLiveUrl: true,
       catQuip: "Let's play TecnoGames!"
     }
@@ -933,17 +1035,71 @@ export function buildPortfolioCopy(lang: PortfolioLang, now: Date = new Date()):
         location: `Barquisimeto, Venezuela · ${age} años · Remoto`
       },
       cvModal: {
-        title: 'Currículum Vitae — Nasri Zerbeh',
-        subtitle: 'Vista previa lista para imprimir o guardar como PDF',
-        printBtn: 'Imprimir / Guardar PDF',
+        title: 'Currículum Vitae — Nasri Elias Zerbeh Mardo',
+        subtitle: 'Alineado 100% con el PDF oficial · Descarga directa o impresión',
+        downloadPdfBtn: 'Descargar PDF',
+        printBtn: 'Imprimir',
         closeBtn: 'Cerrar',
-        downloadNote: 'Usa "Imprimir / Guardar PDF" para exportar una copia limpia al instante.',
+        downloadNote:
+          'Descarga el PDF oficial en 1 clic con "Descargar PDF" o imprime esta vista dinámica.',
+        levelBadge: `Nivel ${seniority} · Remoto LATAM / España`,
+        roleSubtitle: 'Fullstack Developer | Especialista en .NET 8+, C# & Angular / Blazor',
+        locationWithAge: `Barquisimeto, Lara, Venezuela · ${age} años`,
+        portfolioLabel: 'Portafolio:',
+        liveDemoLabel: 'Demo Live:',
         summaryTitle: 'Perfil Profesional',
-        experienceTitle: 'Experiencia Laboral',
-        projectsTitle: 'Proyectos Clave',
+        summaryText: `Desarrollador Fullstack nivel ${seniority} con fuerte enfoque Backend en el ecosistema .NET 8+ (C#, ASP.NET Core), construyendo sistemas de producción de forma continua desde mayo de 2023. Especializado en diseño de APIs RESTful, arquitecturas Multi-Tenant, sistemas transaccionales e internacionalización (i18n). Experiencia comprobada reduciendo latencia mediante caché distribuida en Redis y concurrencia controlada (Task.WhenAll), optimización en PostgreSQL/SQL Server con Entity Framework Core y LINQ, comunicación en tiempo real con SignalR / WebSockets y jobs resilientes en segundo plano con Hangfire / IHostedService. Desarrollo frontends modernos en Angular y Blazor / MudBlazor, despliegues en VPS Linux con Docker y Cloudflare, y flujos de ingeniería asistidos por IA.`,
+        kpis: [
+          { value: '-60%', label: 'Latencia API con Redis + Task.WhenAll' },
+          { value: `${years}+ · ${seniority}`, label: 'Desde May 2023 · Producción & Sistemas' },
+          { value: `${projectCount}`, label: 'SaaS, Tiempo Real & Hardware I/O' },
+          { value: `${graduationYear}`, label: 'TSU IUJO Informática · Inglés Técnico B1' }
+        ],
+        experienceTitle: 'Experiencia Profesional',
+        stackLabel: 'Stack:',
+        projectsTitle: 'Proyectos Destacados',
         educationTitle: 'Educación',
+        educationDegree: 'Técnico Superior Universitario (TSU) en Informática',
+        educationInstitution: `Instituto Universitario Jesús Obrero (IUJO) · Egresado ${graduationYear}`,
+        educationDetail:
+          'Formación sólida en ingeniería de software, estructuras de datos, bases de datos relacionales y arquitectura de sistemas.',
         skillsTitle: 'Competencias Técnicas',
-        languagesTitle: 'Idiomas'
+        skillGroups: [
+          {
+            title: 'Core & Arquitectura',
+            skills:
+              'C#, .NET 8+, ASP.NET Core, RESTful APIs, Webhooks, Multi-Tenant, i18n, Task.WhenAll, Clean Architecture'
+          },
+          {
+            title: 'Frontend',
+            skills:
+              'Angular, TypeScript, Blazor, MudBlazor, SignalR, WebSockets, HTML5, CSS3, Diseño Responsive, .NET Windows Desktop (Hardware I/O)'
+          },
+          {
+            title: 'Data, Caché & Background',
+            skills:
+              'PostgreSQL, SQL Server, Entity Framework Core (EF Core), LINQ, Redis (Distributed Cache), Hangfire, IHostedService, Sistemas Transaccionales'
+          },
+          {
+            title: 'Cloud, Infra, Seguridad & IA',
+            skills:
+              'Docker, VPS Hetzner / Contabo, Cloudflare (DNS, SSL, Edge), OAuth2, JWT, Git / GitHub, Workflows de Ingeniería Asistidos por IA'
+          }
+        ],
+        languagesTitle: 'Idiomas',
+        languagesList: [
+          {
+            label: 'Español',
+            detail: 'Nativo — comunicación técnica, liderazgo y documentación.'
+          },
+          {
+            label: 'Inglés',
+            detail:
+              'Intermedio B1 — lectura fluida de documentación técnica y comunicación escrita/oral en equipos remotos.'
+          }
+        ],
+        footerRole: 'Nasri Elias Zerbeh Mardo · Fullstack .NET 8+ Developer',
+        footerPortfolioLabel: 'Portafolio: tecnocats.com/portafolio-nasrizerbeh'
       }
     };
   }
@@ -1262,17 +1418,70 @@ export function buildPortfolioCopy(lang: PortfolioLang, now: Date = new Date()):
       location: `Barquisimeto, Venezuela · ${age} y/o · Remote`
     },
     cvModal: {
-      title: 'Resume — Nasri Zerbeh',
-      subtitle: 'Print-ready preview to save as PDF',
-      printBtn: 'Print / Save PDF',
+      title: 'Resume — Nasri Elias Zerbeh Mardo',
+      subtitle: '100% aligned with the official PDF · Direct download or print',
+      downloadPdfBtn: 'Download PDF',
+      printBtn: 'Print',
       closeBtn: 'Close',
-      downloadNote: 'Use "Print / Save PDF" to export a clean PDF copy immediately.',
+      downloadNote:
+        'Download the official PDF in 1 click via "Download PDF" or print this live preview.',
+      levelBadge: `${seniority}-Level · Remote LATAM / Spain / US`,
+      roleSubtitle: 'Fullstack Developer | .NET 8+, C# & Angular / Blazor Specialist',
+      locationWithAge: `Barquisimeto, Lara, Venezuela · ${age} y/o`,
+      portfolioLabel: 'Portfolio:',
+      liveDemoLabel: 'Live Demo:',
       summaryTitle: 'Professional Summary',
+      summaryText: `Backend-focused ${seniority}-level Fullstack Developer specializing in the .NET 8+ (C#, ASP.NET Core) ecosystem, continuously building production software since May 2023. Proven expertise designing RESTful APIs, Multi-Tenant architectures, transactional systems, and localization (i18n). Demonstrated track record cutting API response times by 60% with Redis distributed caching and controlled concurrency (Task.WhenAll), tuning PostgreSQL/SQL Server queries via Entity Framework Core and LINQ, engineering real-time hubs with SignalR / WebSockets, and running resilient background jobs with Hangfire / IHostedService. Experienced building modern frontends with Angular and Blazor / MudBlazor, deploying Dockerized workloads on Linux VPS behind Cloudflare, and accelerating delivery with AI-assisted workflows.`,
+      kpis: [
+        { value: '-60%', label: 'API Latency via Redis + Task.WhenAll' },
+        { value: `${years}+ · ${seniority}`, label: 'Since May 2023 · Production Engineering' },
+        { value: `${projectCount}`, label: 'SaaS, Real-Time & Hardware I/O' },
+        { value: `${graduationYear}`, label: 'IUJO CS Degree · English B1' }
+      ],
       experienceTitle: 'Work Experience',
+      stackLabel: 'Stack:',
       projectsTitle: 'Key Projects',
       educationTitle: 'Education',
+      educationDegree: 'Associate Degree (TSU) in Computer Science',
+      educationInstitution: `Instituto Universitario Jesús Obrero (IUJO) · Graduated ${graduationYear}`,
+      educationDetail:
+        'Solid foundation in software engineering, data structures, relational databases, and systems architecture.',
       skillsTitle: 'Technical Skills',
-      languagesTitle: 'Languages'
+      skillGroups: [
+        {
+          title: 'Core & Architecture',
+          skills:
+            'C#, .NET 8+, ASP.NET Core, RESTful APIs, Webhooks, Multi-Tenant, i18n, Task.WhenAll, Clean Architecture'
+        },
+        {
+          title: 'Frontend',
+          skills:
+            'Angular, TypeScript, Blazor, MudBlazor, SignalR, WebSockets, HTML5, CSS3, Responsive UI, .NET Windows Desktop (Hardware I/O)'
+        },
+        {
+          title: 'Data, Caching & Background',
+          skills:
+            'PostgreSQL, SQL Server, Entity Framework Core (EF Core), LINQ, Redis (Distributed Cache), Hangfire, IHostedService, Transactional Systems'
+        },
+        {
+          title: 'Cloud, Infra, Security & AI',
+          skills:
+            'Docker, VPS Hetzner / Contabo, Cloudflare (DNS, SSL, Edge), OAuth2, JWT, Git / GitHub, AI-Assisted Engineering Workflows'
+        }
+      ],
+      languagesTitle: 'Languages',
+      languagesList: [
+        {
+          label: 'Spanish',
+          detail: 'Native — full technical communication and documentation.'
+        },
+        {
+          label: 'English',
+          detail: 'Intermediate B1 — fluent technical reading and remote written/verbal collaboration.'
+        }
+      ],
+      footerRole: 'Nasri Elias Zerbeh Mardo · Fullstack .NET 8+ Developer',
+      footerPortfolioLabel: 'Portfolio: tecnocats.com/portafolio-nasrizerbeh'
     }
   };
 }

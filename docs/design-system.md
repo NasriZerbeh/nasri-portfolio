@@ -61,7 +61,7 @@ Todos los colores, tipografías, espaciados, radios, sombras, marcos pixelados y
 - **Alineación Bilingüe (`ES | EN`) en 1 Línea:** Etiquetas EN concisas (`CV`, `View / Print CV`, `Architecture`, `Open catalog`, `WhatsApp`, `Visit`) y `.ui-btn` / `.filter-pill` con `white-space: nowrap` en desktop/tablet (fallback seguro en `<= 360px`) más grillas equilibradas (`.projects-grid` 1-col `<= 900px`, `.contacts-grid` 2-col `<= 1100px`) para evitar saltos de línea en inglés.
 - `SiteNavbarComponent`: Navbar sticky minimal (`NZ // .NET`, enlaces suaves a secciones, drawer móvil colapsable `<= 980px`, selector `ES | EN`, toggle `🐾 Nya-Bot`, `/projects` y modal `CV`), probado desde `320px` hasta `1280px+`.
 - `PipelineVisualizerComponent`: Visualizador `.NET 8+` (`Client -> Cloudflare -> .NET 8+ API -> Redis Cache -> PG / SignalR`) con nodos responsivos sin truncamiento en tablet (`1024px`) y móvil (`320px–375px`).
-- `ProjectDetailModalComponent` & `CvModalComponent`: Modales accesibles con cierre por `Escape`, backdrop y soporte `@media print`.
+- `ProjectDetailModalComponent` & `CvModalComponent`: Modales accesibles con cierre por `Escape`, backdrop y soporte `@media print`. `CvModalComponent` replica el formato completo de `public/cv/Nasri-Zerbeh-CV-ES.pdf` y `Nasri-Zerbeh-CV-EN.pdf` (cabecera con foto, resumen + 4 KPIs dinámicos, experiencia completa, 4 proyectos, 4 grupos de competencias técnicas y educación IUJO/idiomas) e incluye en su toolbar el botón primario `Descargar PDF` (enlazado dinámicamente por idioma), `Imprimir` y `Cerrar` con objetivos táctiles `>= 44×44 px` y `0` overflow en `360px` y `1280px`.
 
 ### Cobertura de Viewports (`0` Overflow Horizontal)
 

@@ -1,4 +1,4 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CvModalService } from '../../core/cv/cv-modal.service';
 import { PortfolioI18nService } from '../../core/i18n/portfolio-i18n.service';
@@ -12,6 +12,14 @@ import { PortfolioI18nService } from '../../core/i18n/portfolio-i18n.service';
 export class CvModalComponent {
   readonly cvModal = inject(CvModalService);
   readonly i18n = inject(PortfolioI18nService);
+
+  readonly downloadPdfPath = computed(() =>
+    this.i18n.lang() === 'es' ? 'cv/Nasri-Zerbeh-CV-ES.pdf' : 'cv/Nasri-Zerbeh-CV-EN.pdf'
+  );
+
+  readonly downloadPdfFilename = computed(() =>
+    this.i18n.lang() === 'es' ? 'Nasri-Zerbeh-CV-ES.pdf' : 'Nasri-Zerbeh-CV-EN.pdf'
+  );
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
